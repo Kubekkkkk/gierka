@@ -160,7 +160,7 @@ input[type=date],input[type=time]{min-height:46px;display:block}
 .mr-w{min-width:74px}.mr-w b{display:block;font-family:var(--hd);font-size:30px;line-height:1;font-weight:600}.mr-w span{display:block;font-size:12px;color:var(--mu);margin-top:4px;white-space:nowrap}
 .mr-i{min-width:0}.mr-i b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mr-i span{display:block;font-size:13px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mr-s{display:grid;justify-items:end;gap:6px;font-size:13px;color:var(--mu);white-space:nowrap}.mr-s b{color:#fff}
-.pc-next{margin-top:12px;font-size:14px;color:var(--mu);line-height:1.4}.pc-next b{color:#fff}.pc-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#psN{white-space:nowrap;font-size:26px!important;line-height:1.25!important}.pc-next{margin-top:12px;font-size:14px;color:var(--mu);line-height:1.4}.pc-next b{color:#fff}.pc-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 @media(max-width:480px){.mrow{gap:12px;padding:12px 14px}.mr-w{min-width:62px}.mr-w b{font-size:26px}}
 .mgrid{display:grid;gap:18px}@media(min-width:900px){.mgrid{grid-template-columns:360px minmax(0,1fr);align-items:start}.mgrid .pcard{position:sticky;top:90px;margin-bottom:0}.mgrid .list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}.mine-h{font-family:var(--hd);text-transform:uppercase;font-size:20px;margin:6px 0 10px;font-weight:600}
 /* faq / contact */
@@ -279,11 +279,12 @@ footer h4{font-family:var(--hd);color:#fff;font-size:18px;text-transform:upperca
 <p class="mu" style="margin:0">Mecze mogą wystawiać tylko zalogowani, dzięki temu na liście nie ma fałszywych ogłoszeń. Żeby zająć miejsce w cudzym meczu, konto nie jest potrzebne.</p>
 <button class="btn" id="needLoginBtn" type="button">Zaloguj się</button></div><form class="formcard" id="form" style="display:none">
 <label>Miasto<input name="city" required placeholder="np. Krosno"></label>
-<label>Boisko / hala<input name="place" required placeholder="np. Orlik przy SP 5"></label>
+<label>Nazwa boiska / hali<input name="place" required maxlength="40" placeholder="np. Orlik przy SP 5"></label>
+<label>Ulica i numer (do mapy)<input name="addr" required maxlength="40" autocomplete="off" placeholder="np. ul. Szkolna 5"></label>
 <div class="two"><label>Data<input type="date" name="date" required></label><label>Godzina<input type="time" name="time" required value="19:00"></label></div>
 <div class="two"><label>Ilu graczy<input type="number" name="max" min="4" max="24" value="10" required></label><label>Koszt (zł/os.)<input type="number" name="cost" min="0" value="10" required></label></div>
 <div class="two"><label>Poziom<select name="lvl"><option>Luzik</option><option>Średni</option><option>Ostro</option></select></label><label>Gdzie<select name="type"><option>Orlik</option><option>Hala</option></select></label></div>
-<button class="btn wide" type="submit">Gwizdek! Ogłoś mecz <span class="ar">→</span></button></form></div><div class="prev" id="prev"><div class="lab">Podgląd Twojej karty</div><div id="prevCard"></div><div class="tips">Tak zobaczą Twój mecz inni gracze. Karta zmienia się na bieżąco, gdy wypełniasz formularz. Wskazówka: wpisz nazwę boiska tak, jak szuka jej Google, a mapa wskaże dokładne miejsce.</div></div></div></section>
+<button class="btn wide" type="submit">Gwizdek! Ogłoś mecz <span class="ar">→</span></button></form></div><div class="prev" id="prev"><div class="lab">Podgląd Twojej karty</div><div id="prevCard"></div><div class="tips">Tak zobaczą Twój mecz inni gracze. Karta zmienia się na bieżąco, gdy wypełniasz formularz. Wskazówka: wpisz ulicę i numer, a w szczegółach meczu pokażemy mapę Google z tym miejscem.</div></div></div></section>
 
 <section id="jak"><h2>Jak to działa</h2><p class="sub">Trzy kroki rozrysowane jak na tablicy trenera.</p>
 <div class="board"><div class="bsteps">
@@ -323,7 +324,7 @@ footer h4{font-family:var(--hd);color:#fff;font-size:18px;text-transform:upperca
 <h3>5. Odbiorcy danych</h3>
 <p>Strona działa na usługach GitHub Pages (hosting) i Supabase (baza danych). Ich dostawcy mogą przetwarzać dane także poza Europejskim Obszarem Gospodarczym, na podstawie odpowiednich zabezpieczeń prawnych.</p>
 <h3>6. Usługi Google</h3>
-<p>Czcionki strony są pobierane z Google Fonts, więc przy wejściu na stronę Twój adres IP trafia do Google. Przycisk „Otwórz w Google Maps” w szczegółach meczu otwiera Google Maps w nowej karcie, a wtedy Google może przetwarzać Twoje dane zgodnie z własną polityką prywatności.</p>
+<p>Czcionki strony są pobierane z Google Fonts, więc przy wejściu na stronę Twój adres IP trafia do Google. Mapa w szczegółach meczu (Google Maps) ładuje się po otwarciu meczu z podanym adresem, a wtedy Google może przetwarzać Twoje dane zgodnie z własną polityką prywatności.</p>
 <h3>7. Jak długo przechowujemy dane</h3>
 <p>Dane meczu są przechowywane do czasu usunięcia przez organizatora lub administratora. Mecz znika z listy w chwili rozpoczęcia, a stare mecze są później usuwane z bazy. Adres e-mail przechowujemy do czasu usunięcia konta na Twoją prośbę.</p>
 <h3>8. Twoje prawa</h3>
@@ -403,7 +404,7 @@ if(!r.ok)throw new Error(await r.text());
 const t=await r.text();return t?JSON.parse(t):null}
 async function load(){
 await ensureSession();authUI();
-try{games=await api("games?select=id,city,place,day,hour,slots,have,cost,lvl,type&day=gte."+dayStr(0)+"&order=day,hour")}
+try{games=await api("games?select=id,city,place,day,hour,slots,have,cost,lvl,type&day=gte."+dayStr(0)+"&order=day,hour");games.forEach(g=>{const i=String(g.place).indexOf("||");g.addr=i>-1?g.place.slice(i+2).trim():"";if(i>-1)g.place=g.place.slice(0,i).trim()})}
 catch(e){$("list").innerHTML='<div class="empty">Nie udało się wczytać meczów. Odśwież stronę za chwilę.</div>';return}
 Object.keys(owned).forEach(k=>{if(!games.some(g=>String(g.id)===k))delete owned[k]});saveOwned();await syncAcct();cities();render()}
 function cities(){const c=[...new Set(games.filter(g=>!started(g)).map(g=>g.city))].sort((a,b)=>a.localeCompare(b,"pl"));const cur=$("fCity").value;
@@ -444,7 +445,7 @@ $("strip").innerHTML=soon.length?soon.map(card).join(""):'<div class="empty">Na 
 const my=all.filter(g=>mine.has(g.id)||isOwn(g.id)).sort((a,b)=>startOf(a)-startOf(b));
 $("mineList").innerHTML=my.length?my.map(mrow).join(""):'<div class="empty">Nie masz jeszcze żadnej gierki. Zajmij miejsce w meczu albo wystaw własny skład.</div>';
 $("psJ").textContent=my.filter(g=>mine.has(g.id)&&!isOwn(g.id)).length;$("psO").textContent=my.filter(g=>isOwn(g.id)).length;
-$("psN").textContent=my.length?hh(my[0]):"–";
+$("psN").textContent=my.length?(my[0].day===dayStr(0)?"Dziś":my[0].day===dayStr(1)?"Jutro":new Date(my[0].day+"T12:00:00").toLocaleDateString("pl-PL",{day:"numeric",month:"short"}).replace(".","")):"–";
 $("pcNext").innerHTML=my.length?"Najbliższy mecz: <b>"+esc(my[0].place)+"</b><br>"+fmtDate(my[0].day)+" · "+esc(hh(my[0]))+" · "+esc(my[0].city):"Nie masz jeszcze zaplanowanej gierki.";
 animBars(document);
 if(openId!=null)showMatch(openId,true)}
@@ -459,18 +460,19 @@ let act;
 if(joined)act=`<button class="btn wide" data-leave="${id}" type="button">Jesteś w składzie ✓ (zrezygnuj)</button>`;
 else if(left<=0)act=`<button class="btn wide" disabled type="button">Mamy skład</button>`;
 else act=`<button class="btn wide" data-join="${id}" type="button">Wbijam na gierkę${g.cost?" ("+g.cost+" zł na miejscu)":" za darmo"} <span class="ar">→</span></button>`;
-const addr=encodeURIComponent(g.place+", "+g.city);
+const addr=encodeURIComponent((g.addr||"")+", "+g.city);
 const shoes=g.type==="Hala"?"Halówki":"Turfy lub lanki";
 $("mmBody").innerHTML=`<button class="btn ghost sm x" id="mmClose" type="button">✕</button>
 <div><div class="chips" style="margin-bottom:8px"><span class="chip g">${esc(g.type)}</span><span class="chip">${esc(g.lvl)}</span>${own?'<span class="chip g">📌 Twój mecz</span>':""}</div>
-<h2 style="font-size:34px">${esc(g.place)}</h2><div class="mu">${esc(g.city)}</div></div>
+<h2 style="font-size:34px">${esc(g.place)}</h2><div class="mu">${esc(g.city)}${g.addr?" · "+esc(g.addr):""}</div></div>
 <div class="info"><div><small>Data</small><b>${fmtDate(g.day)}</b></div><div><small>Godzina</small><b>${esc(hh(g))}</b></div><div><small>Rodzaj boiska</small><b>${esc(g.type)}</b></div><div><small>Koszt</small><b>${g.cost?g.cost+" zł / os.":"Za darmo"}</b></div>
 <div class="wide2">${I_BOOT}<span><small>Zalecane obuwie</small><b>${shoes}</b></span></div></div>
-<a class="linkbtn" href="https://www.google.com/maps/search/?api=1&query=${addr}" target="_blank" rel="noopener" style="text-align:center">Otwórz w Google Maps ↗</a>
+${g.addr?`<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: ${esc(g.addr)}" src="https://www.google.com/maps?q=${addr}&output=embed"></iframe></div>
+<a class="linkbtn" href="https://www.google.com/maps/search/?api=1&query=${addr}" target="_blank" rel="noopener" style="text-align:center">Otwórz w Google Maps ↗</a>`:""}
 <div><div class="pgt" style="margin-bottom:8px"><span><b>${g.have}/${g.slots}</b> graczy</span><span>${left>0?"brakuje "+left:"komplet"}</span></div><div class="pg"><i data-w="${Math.round(100*g.have/g.slots)}"></i></div></div>
 <div class="players">${pl}</div>
 ${act}
-<div style="display:grid;gap:8px"><button class="btn ghost" data-copy="${id}" type="button">🔗 Skopiuj link i zaproś znajomych</button><button class="btn ghost" data-share="${id}" type="button">Rzuć na WhatsApp</button>${own?`<button class="btn ghost del" data-del="${id}" type="button">Usuń mecz</button>`:""}</div>`;
+<div style="display:grid;gap:8px"><button class="btn ghost" data-copy="${id}" type="button">🔗 Skopiuj link i zaproś znajomych</button><div class="two" style="gap:8px"><button class="btn ghost" data-share="${id}" type="button">WhatsApp</button><button class="btn ghost" data-msgr="${id}" type="button">Messenger</button></div>${own?`<button class="btn ghost del" data-del="${id}" type="button">Usuń mecz</button>`:""}</div>`;
 $("mm").classList.add("open");document.body.style.overflow="hidden";animBars($("mmBody"));
 if(!keep&&location.hash!=="#mecz-"+id)history.replaceState(null,"",location.pathname+location.search+"#mecz-"+id)}
 function closeMatch(){openId=null;$("mm").classList.remove("open");document.body.style.overflow="";if(/^#mecz-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#gierki")}
@@ -486,12 +488,13 @@ if(t.dataset.join){t.disabled=true;await api("rpc/join_game",{method:"POST",body
 else if(t.dataset.leave){t.disabled=true;await api("rpc/leave_game",{method:"POST",body:JSON.stringify({gid:id})});mine.delete(id);saveMine();await load()}
 else if(t.dataset.del){if(!confirm("Usunąć ten mecz?"))return;await api("rpc/delete_game",{method:"POST",body:JSON.stringify({gid:id,tok:owned[id]||null})});delete owned[id];acct.delete(id);mine.delete(id);saveMine();saveOwned();closeMatch();await load()}
 else if(t.dataset.copy){copyLink(id)}
+else if(t.dataset.msgr){const u=matchUrl(id);if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){location.href="fb-messenger://share/?link="+encodeURIComponent(u)}else{try{await navigator.clipboard.writeText(u);note("Link skopiowany. Wklej go w Messengerze.")}catch(_){}window.open("https://www.messenger.com/","_blank")}}
 else if(t.dataset.share){const left=Math.max(0,g.slots-g.have);
-const txt="⚽ Mecz w "+g.city+"!\n"+fmtDate(g.day)+", "+hh(g)+"\n"+g.place+"\nPoziom: "+g.lvl+", "+(g.cost?g.cost+" zł/os.":"za darmo")+"\nSzukamy: "+left+"\nZapisz się: "+matchUrl(id);
+const txt="⚽ Mecz w "+g.city+"!\n"+fmtDate(g.day)+", "+hh(g)+"\n"+g.place+(g.addr?", "+g.addr:"")+"\nPoziom: "+g.lvl+", "+(g.cost?g.cost+" zł/os.":"za darmo")+"\nSzukamy: "+left+"\nZapisz się: "+matchUrl(id);
 window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}
 }catch(err){alert("Coś poszło nie tak. Spróbuj jeszcze raz.");load()}}
 document.addEventListener("click",e=>{
-const t=e.target.closest("[data-join],[data-leave],[data-share],[data-del],[data-copy]");
+const t=e.target.closest("[data-join],[data-leave],[data-share],[data-msgr],[data-del],[data-copy]");
 if(t){act(t);return}
 if(e.target.id==="mmClose"||e.target===$("mm")){closeMatch();return}
 const o=e.target.closest("[data-open]");if(o){showMatch(+o.dataset.open)}});
@@ -506,14 +509,16 @@ $("dateSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(
 document.querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>{
 if(b.dataset.soon){note("Ten rodzaj boiska pojawi się wkrótce. Na razie gramy na orlikach i halach.","y");return}
 const t=b.dataset.t;$("fType").value=$("fType").value===t?"":t;render();$("gierki").scrollIntoView({behavior:"smooth"})}));
+function placeVal(f){const n=f.get("place").trim(),a=(f.get("addr")||"").trim();return a?n+"||"+a:n}
 $("form").addEventListener("submit",async e=>{e.preventDefault();
 if(!session){openAcct(true);return}
 const f=new FormData(e.target),b=e.target.querySelector("button[type=submit]");b.disabled=true;
 const dd=f.get("date");if(!/^\d{4}-\d{2}-\d{2}$/.test(dd)||dd<dayStr(0)||dd>dayStr(366)){alert("Wpisz poprawną datę, od dziś do roku do przodu.");b.disabled=false;return}
 try{
-const r=await api("rpc/create_game",{method:"POST",body:JSON.stringify({p_city:f.get("city").trim(),p_place:f.get("place").trim(),p_day:f.get("date"),p_hour:f.get("time"),p_slots:+f.get("max"),p_cost:+f.get("cost"),p_lvl:f.get("lvl"),p_type:f.get("type")})});
+const mk=pp=>api("rpc/create_game",{method:"POST",body:JSON.stringify({p_city:f.get("city").trim(),p_place:pp,p_day:f.get("date"),p_hour:f.get("time"),p_slots:+f.get("max"),p_cost:+f.get("cost"),p_lvl:f.get("lvl"),p_type:f.get("type")})});
+let r,noAddr=false;try{r=await mk(placeVal(f))}catch(e1){if(!f.get("addr").trim())throw e1;r=await mk(f.get("place").trim());noAddr=true}
 if(r&&r[0]){owned[r[0].game_id]=r[0].token;mine.add(r[0].game_id);saveMine();saveOwned()}
-e.target.reset();await load();location.hash="#gierki";route();note("Mecz ogłoszony! Gwizdek!")
+e.target.reset();await load();location.hash="#gierki";route();note(noAddr?"Mecz ogłoszony, ale bez adresu (mapa się nie pokaże).":"Mecz ogłoszony! Gwizdek!")
 }catch(err){alert(String(err.message).indexOf("limit")>-1?"Masz już 5 aktywnych meczów. Usuń któryś, żeby dodać nowy.":"Nie udało się dodać meczu. Sprawdź dane lub zaloguj się ponownie.")}
 b.disabled=false});
 function updPrev(){const f=new FormData($("form"));const dd=f.get("date")||dayStr(1);
