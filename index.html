@@ -156,6 +156,12 @@ input[type=date],input[type=time]{min-height:46px;display:block}
 .pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .pc-stats div{background:rgba(9,9,11,.6);border:1px solid var(--bd);border-radius:12px;padding:10px 6px;text-align:center}
 .pc-stats b{display:block;font-family:var(--hd);font-size:30px;line-height:1.05;color:var(--ac2);font-weight:600}.pc-stats span{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.07em}
+.mlist{display:grid;gap:10px}.mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--card);cursor:pointer;transition:border-color .2s,transform .2s}.mrow:hover,.mrow:focus-visible{border-color:rgba(16,185,129,.55);transform:translateY(-1px);outline:0}
+.mr-w{min-width:74px}.mr-w b{display:block;font-family:var(--hd);font-size:30px;line-height:1;font-weight:600}.mr-w span{display:block;font-size:12px;color:var(--mu);margin-top:4px;white-space:nowrap}
+.mr-i{min-width:0}.mr-i b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mr-i span{display:block;font-size:13px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-s{display:grid;justify-items:end;gap:6px;font-size:13px;color:var(--mu);white-space:nowrap}.mr-s b{color:#fff}
+.pc-next{margin-top:12px;font-size:14px;color:var(--mu);line-height:1.4}.pc-next b{color:#fff}.pc-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+@media(max-width:480px){.mrow{gap:12px;padding:12px 14px}.mr-w{min-width:62px}.mr-w b{font-size:26px}}
 .mgrid{display:grid;gap:18px}@media(min-width:900px){.mgrid{grid-template-columns:360px minmax(0,1fr);align-items:start}.mgrid .pcard{position:sticky;top:90px;margin-bottom:0}.mgrid .list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}.mine-h{font-family:var(--hd);text-transform:uppercase;font-size:20px;margin:6px 0 10px;font-weight:600}
 /* faq / contact */
 .faq details{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color .2s}
@@ -261,9 +267,11 @@ footer h4{font-family:var(--hd);color:#fff;font-size:18px;text-transform:upperca
 
 <section id="moje"><h2>Twoje gierki</h2><p class="sub">Mecze, które wystawiłeś albo na które się zapisałeś na tym urządzeniu.</p>
 <div class="mgrid"><div class="pcard"><div class="pc-top"><div class="av"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div><b>Karta zawodnika</b><span id="pcWho">Gość</span></div></div>
-<div class="pc-stats"><div><b id="psJ">0</b><span>zapisy</span></div><div><b id="psO">0</b><span>wystawione</span></div><div><b id="psN">–</b><span>najbliższy</span></div></div></div>
+<div class="pc-stats"><div><b id="psJ">0</b><span>zapisy</span></div><div><b id="psO">0</b><span>wystawione</span></div><div><b id="psN">–</b><span>najbliższy</span></div></div>
+<div class="pc-next" id="pcNext"></div>
+<div class="pc-act"><a class="btn sm" id="pcAct" href="#gierki">Znajdź gierkę</a><a class="btn ghost sm" href="#nowa">Wystaw skład</a></div></div>
 <div><div class="mine-h">Nadchodzące spotkania</div>
-<div class="list" id="mineList"><div class="empty">Nie masz jeszcze żadnej gierki. Zajmij miejsce w meczu albo wystaw własny skład.</div></div></div></div>
+<div class="mlist" id="mineList"><div class="empty">Nie masz jeszcze żadnej gierki. Zajmij miejsce w meczu albo wystaw własny skład.</div></div></div></div>
 <p class="mu" style="margin:12px 0 0">Rozegrane mecze znikają z listy w chwili rozpoczęcia, więc historii nie przechowujemy.</p></section>
 
 <section id="nowa"><h2>Wystaw skład</h2>
@@ -315,7 +323,7 @@ footer h4{font-family:var(--hd);color:#fff;font-size:18px;text-transform:upperca
 <h3>5. Odbiorcy danych</h3>
 <p>Strona działa na usługach GitHub Pages (hosting) i Supabase (baza danych). Ich dostawcy mogą przetwarzać dane także poza Europejskim Obszarem Gospodarczym, na podstawie odpowiednich zabezpieczeń prawnych.</p>
 <h3>6. Usługi Google</h3>
-<p>Czcionki strony są pobierane z Google Fonts, więc przy wejściu na stronę Twój adres IP trafia do Google. Mapa w szczegółach meczu (Google Maps) ładuje się dopiero po kliknięciu „Pokaż mapę”, a wtedy Google może przetwarzać Twoje dane zgodnie z własną polityką prywatności.</p>
+<p>Czcionki strony są pobierane z Google Fonts, więc przy wejściu na stronę Twój adres IP trafia do Google. Przycisk „Otwórz w Google Maps” w szczegółach meczu otwiera Google Maps w nowej karcie, a wtedy Google może przetwarzać Twoje dane zgodnie z własną polityką prywatności.</p>
 <h3>7. Jak długo przechowujemy dane</h3>
 <p>Dane meczu są przechowywane do czasu usunięcia przez organizatora lub administratora. Mecz znika z listy w chwili rozpoczęcia, a stare mecze są później usuwane z bazy. Adres e-mail przechowujemy do czasu usunięcia konta na Twoją prośbę.</p>
 <h3>8. Twoje prawa</h3>
@@ -415,6 +423,8 @@ return `<article class="mc${own?" own":""}" data-open="${g.id}" tabindex="0">${b
 ${people(g)}
 <div class="pg"><i data-w="${pct}"></i></div><div class="pgt"><span><b>${g.have}/${g.slots}</b> graczy</span><span>${left>0?"brakuje "+left:"komplet"}</span></div>
 <div class="foot"><span class="price">${g.cost?g.cost+" zł <small>/ os.</small>":"Za darmo"}</span><button class="btn sm" data-open="${g.id}" type="button">Sprawdź <span class="ar">→</span></button></div></article>`}
+function mrow(g){const own=isOwn(g.id),left=g.slots-g.have;
+return `<div class="mrow" data-open="${g.id}" tabindex="0" role="button"><div class="mr-w"><b>${esc(hh(g))}</b><span>${fmtDate(g.day)}</span></div><div class="mr-i"><b>${esc(g.place)}</b><span>${esc(g.city)} · ${esc(g.type)}</span></div><div class="mr-s"><span class="chip ${own?"g":""}">${own?"Wystawiłeś":"Zapisany"}</span><span><b>${g.have}/${g.slots}</b> ${left>0?"· brakuje "+left:"· komplet"}</span></div></div>`}
 function animBars(root){requestAnimationFrame(()=>requestAnimationFrame(()=>{root.querySelectorAll(".pg i[data-w]").forEach(i=>i.style.width=i.dataset.w+"%")}))}
 function inDateF(g){if(dateF==="all")return true;
 if(dateF==="today")return g.day===dayStr(0);if(dateF==="tomorrow")return g.day===dayStr(1);
@@ -432,16 +442,16 @@ $("list").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${al
 const soon=[...all].sort((a,b)=>startOf(a)-startOf(b)).slice(0,6);
 $("strip").innerHTML=soon.length?soon.map(card).join(""):'<div class="empty">Na razie brak nadchodzących meczów.</div>';
 const my=all.filter(g=>mine.has(g.id)||isOwn(g.id)).sort((a,b)=>startOf(a)-startOf(b));
-$("mineList").innerHTML=my.length?my.map(card).join(""):'<div class="empty">Nie masz jeszcze żadnej gierki. Zajmij miejsce w meczu albo wystaw własny skład.</div>';
+$("mineList").innerHTML=my.length?my.map(mrow).join(""):'<div class="empty">Nie masz jeszcze żadnej gierki. Zajmij miejsce w meczu albo wystaw własny skład.</div>';
 $("psJ").textContent=my.filter(g=>mine.has(g.id)&&!isOwn(g.id)).length;$("psO").textContent=my.filter(g=>isOwn(g.id)).length;
 $("psN").textContent=my.length?hh(my[0]):"–";
+$("pcNext").innerHTML=my.length?"Najbliższy mecz: <b>"+esc(my[0].place)+"</b><br>"+fmtDate(my[0].day)+" · "+esc(hh(my[0]))+" · "+esc(my[0].city):"Nie masz jeszcze zaplanowanej gierki.";
 animBars(document);
 if(openId!=null)showMatch(openId,true)}
 function showMatch(id,keep){
 const g=games.find(x=>x.id===id);
 if(!g||started(g)){if(games.length)closeMatch();return}
 const reopen=openId===id&&$("mm").classList.contains("open");
-const mapOpen=!!document.querySelector("#mapBox iframe");
 openId=id;
 const left=g.slots-g.have,joined=mine.has(id),own=isOwn(id);
 let pl="";for(let i=0;i<g.slots;i++){pl+=i<g.have?`<div class="pl2${joined&&i===g.have-1?" me":""}"><div class="av">${i+1}</div>${joined&&i===g.have-1?"Ty":"Gracz "+(i+1)}</div>`:`<div class="pl2 free"><div class="av">+</div>Oczekuje na gracza...</div>`}
@@ -450,14 +460,12 @@ if(joined)act=`<button class="btn wide" data-leave="${id}" type="button">Jesteś
 else if(left<=0)act=`<button class="btn wide" disabled type="button">Mamy skład</button>`;
 else act=`<button class="btn wide" data-join="${id}" type="button">Wbijam na gierkę${g.cost?" ("+g.cost+" zł na miejscu)":" za darmo"} <span class="ar">→</span></button>`;
 const addr=encodeURIComponent(g.place+", "+g.city);
-const mapHtml=reopen&&mapOpen?document.getElementById("mapBox").innerHTML:`<button class="btn ghost" data-map="${addr}" type="button" style="width:100%;border:0;border-radius:0;padding:16px">📍 Pokaż mapę</button>`;
 const shoes=g.type==="Hala"?"Halówki":"Turfy lub lanki";
 $("mmBody").innerHTML=`<button class="btn ghost sm x" id="mmClose" type="button">✕</button>
 <div><div class="chips" style="margin-bottom:8px"><span class="chip g">${esc(g.type)}</span><span class="chip">${esc(g.lvl)}</span>${own?'<span class="chip g">📌 Twój mecz</span>':""}</div>
 <h2 style="font-size:34px">${esc(g.place)}</h2><div class="mu">${esc(g.city)}</div></div>
 <div class="info"><div><small>Data</small><b>${fmtDate(g.day)}</b></div><div><small>Godzina</small><b>${esc(hh(g))}</b></div><div><small>Rodzaj boiska</small><b>${esc(g.type)}</b></div><div><small>Koszt</small><b>${g.cost?g.cost+" zł / os.":"Za darmo"}</b></div>
 <div class="wide2">${I_BOOT}<span><small>Zalecane obuwie</small><b>${shoes}</b></span></div></div>
-<div class="map" id="mapBox">${mapHtml}</div>
 <a class="linkbtn" href="https://www.google.com/maps/search/?api=1&query=${addr}" target="_blank" rel="noopener" style="text-align:center">Otwórz w Google Maps ↗</a>
 <div><div class="pgt" style="margin-bottom:8px"><span><b>${g.have}/${g.slots}</b> graczy</span><span>${left>0?"brakuje "+left:"komplet"}</span></div><div class="pg"><i data-w="${Math.round(100*g.have/g.slots)}"></i></div></div>
 <div class="players">${pl}</div>
@@ -485,8 +493,6 @@ window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}
 document.addEventListener("click",e=>{
 const t=e.target.closest("[data-join],[data-leave],[data-share],[data-del],[data-copy]");
 if(t){act(t);return}
-const m=e.target.closest("[data-map]");
-if(m){$("mapBox").innerHTML='<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa" src="https://www.google.com/maps?q='+m.dataset.map+'&output=embed"></iframe>';return}
 if(e.target.id==="mmClose"||e.target===$("mm")){closeMatch();return}
 const o=e.target.closest("[data-open]");if(o){showMatch(+o.dataset.open)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMatch();openAcct(false)}
