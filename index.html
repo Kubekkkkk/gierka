@@ -313,7 +313,7 @@ footer h4{font-family:var(--hd);color:#fff;font-size:18px;text-transform:upperca
 <h3>4. Cel i podstawa</h3>
 <p>Dane przetwarzamy po to, żeby prowadzić serwis do umawiania się na mecze (art. 6 ust. 1 lit. f RODO, prawnie uzasadniony interes). Adres e-mail przetwarzamy, żeby umożliwić logowanie i zarządzanie Twoimi meczami (art. 6 ust. 1 lit. b RODO).</p>
 <h3>5. Odbiorcy danych</h3>
-<p>Strona działa na usługach Netlify (hosting) i Supabase (baza danych). Ich dostawcy mogą przetwarzać dane także poza Europejskim Obszarem Gospodarczym, na podstawie odpowiednich zabezpieczeń prawnych.</p>
+<p>Strona działa na usługach GitHub Pages (hosting) i Supabase (baza danych). Ich dostawcy mogą przetwarzać dane także poza Europejskim Obszarem Gospodarczym, na podstawie odpowiednich zabezpieczeń prawnych.</p>
 <h3>6. Usługi Google</h3>
 <p>Czcionki strony są pobierane z Google Fonts, więc przy wejściu na stronę Twój adres IP trafia do Google. Mapa w szczegółach meczu (Google Maps) ładuje się dopiero po kliknięciu „Pokaż mapę”, a wtedy Google może przetwarzać Twoje dane zgodnie z własną polityką prywatności.</p>
 <h3>7. Jak długo przechowujemy dane</h3>
@@ -586,6 +586,7 @@ if(h==="#nowa")window.scrollTo(0,0);
 const m=h.match(/^#mecz-(\d+)$/);
 if(m){if(games.length)showMatch(+m[1],true);else openId=+m[1]}}
 window.addEventListener("hashchange",()=>{if(!/^#mecz-/.test(location.hash)&&openId!=null){openId=null;$("mm").classList.remove("open");document.body.style.overflow=""}route()});
+document.querySelectorAll("a.logo").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(location.hash){history.replaceState(null,"",location.pathname+location.search);if(openId!=null){openId=null;$("mm").classList.remove("open");document.body.style.overflow=""}route()}window.scrollTo({top:0,behavior:"smooth"})}));
 loadSession();takeHash();setMode("login");authUI();if(recovery)openAcct(true);
 route();
 setInterval(render,60000);
